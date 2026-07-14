@@ -8,31 +8,24 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Kanit',sans-serif;background:#f4f4f4;color:#222;min-height:100vh}
-/* Header */
 .hd{background:#cc0000;color:#fff;padding:18px 20px;text-align:center}
 .hd h1{font-size:1.5rem;font-weight:700}
 .hd p{font-size:.85rem;opacity:.9;margin-top:4px}
-/* Seat bar */
 .seat-bar{background:#fff;padding:10px 16px;border-bottom:1px solid #eee}
 .seat-bar-inner{max-width:620px;margin:0 auto}
 .seat-bar-labels{display:flex;justify-content:space-between;font-size:.82rem;color:#666;margin-bottom:5px}
 .progress{background:#e5e7eb;border-radius:999px;height:10px;overflow:hidden}
 .progress-fill{height:100%;background:#cc0000;border-radius:999px;transition:width .5s}
-/* Tabs */
 .tabs{display:flex;background:#fff;border-bottom:2px solid #cc0000;position:sticky;top:0;z-index:10}
 .tab{flex:1;padding:12px 4px;text-align:center;cursor:pointer;font-size:.9rem;font-weight:500;color:#777;transition:color .2s}
 .tab.active{color:#cc0000;border-bottom:3px solid #cc0000;margin-bottom:-2px}
-/* Content */
 .content{max-width:620px;margin:0 auto;padding:16px}
-/* Cards */
 .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
 .card-title{font-size:1rem;font-weight:600;color:#cc0000;margin-bottom:14px}
-/* Forms */
 .fg{margin-bottom:14px}
 label{display:block;font-size:.88rem;font-weight:500;margin-bottom:5px;color:#444}
 input,select,textarea{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:8px;font-family:'Kanit',sans-serif;font-size:.95rem;color:#222;transition:border-color .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#cc0000}
-/* Buttons */
 .btn{display:inline-block;padding:12px 20px;border:none;border-radius:8px;font-family:'Kanit',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:opacity .2s;text-align:center}
 .btn:hover{opacity:.88}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -41,75 +34,55 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#cc0000}
 .btn-gray{background:#eee;color:#444}
 .btn-green{background:#16a34a;color:#fff}
 .btn-sm{padding:6px 12px;font-size:.82rem;border-radius:6px}
-/* Badges */
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
 .b-pending{background:#fef3c7;color:#92400e}
 .b-confirmed{background:#dcfce7;color:#166534}
 .b-checkedin{background:#dbeafe;color:#1e40af}
-/* Code display */
 .reg-code-box{font-size:2.4rem;font-weight:700;letter-spacing:.35em;color:#cc0000;text-align:center;padding:18px;background:#fff5f5;border-radius:10px;border:2px dashed #cc0000}
-/* Amount */
 .amount-big{font-size:1.8rem;font-weight:700;text-align:center;color:#222}
-/* QR */
 .qr-wrap{text-align:center;padding:16px 0}
 .qr-wrap canvas{border:1px solid #eee;border-radius:8px}
-/* Stats grid */
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat-box{background:#f9f9f9;border-radius:10px;padding:12px;text-align:center}
 .stat-val{font-size:1.6rem;font-weight:700}
 .stat-lbl{font-size:.78rem;color:#777;margin-top:2px}
 .c-orange{color:#d97706}.c-green{color:#16a34a}.c-blue{color:#1d4ed8}.c-red{color:#cc0000}
-/* Upload */
 .upload-area{border:2px dashed #ccc;border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:border-color .2s}
 .upload-area:hover,.upload-area.has-file{border-color:#16a34a}
-/* Table */
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:540px}
 th{background:#f3f4f6;padding:9px 8px;text-align:left;font-weight:600;white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
 tr:hover td{background:#fafafa}
-/* Slip thumb */
 .slip-img{width:54px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer}
-/* Modal */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
 .modal{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:400px}
 .modal h3{font-size:1.05rem;font-weight:700;margin-bottom:12px}
-/* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:11px 20px;border-radius:8px;font-size:.9rem;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
 .toast.show{opacity:1}
-/* Summary row */
 .summary-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f5f5f5}
 .summary-row:last-child{border-bottom:none;font-weight:700;font-size:1.05rem}
-/* Notice */
 .notice{border-radius:8px;padding:12px 14px;font-size:.88rem}
 .notice-yellow{background:#fffbeb;border:1px solid #fbbf24;color:#78350f}
 .notice-green{background:#f0fdf4;border:1px solid #86efac;color:#166534}
-/* Money summary */
 .money-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .money-box{border-radius:8px;padding:10px;text-align:center}
 .money-box .val{font-weight:700;font-size:1rem}
 .money-box .lbl{font-size:.78rem;color:#666;margin-top:2px}
-/* Filter btns */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .filter-btn{padding:5px 12px;border-radius:20px;font-size:.82rem;font-weight:500;cursor:pointer;border:1.5px solid #ddd;background:#fff;font-family:'Kanit',sans-serif;transition:all .2s}
 .filter-btn.active{background:#cc0000;color:#fff;border-color:#cc0000}
-/* Checkin quick input */
 .checkin-row{display:flex;gap:8px}
 .checkin-row input{flex:1}
-/* Admin link */
 .admin-link{text-align:center;margin-top:24px;margin-bottom:8px}
 .admin-link a{color:#bbb;font-size:.8rem;text-decoration:none}
-/* Clickable stat box */
 .stat-clickable{cursor:pointer;transition:box-shadow .15s,transform .1s}
 .stat-clickable:hover{box-shadow:0 0 0 2px #cc0000;transform:translateY(-1px)}
 .stat-clickable:active{transform:translateY(0)}
-/* Hidden */
 .hidden{display:none!important}
-/* Scrollbar hidden for table */
 .tbl-wrap::-webkit-scrollbar{height:4px}
 .tbl-wrap::-webkit-scrollbar-thumb{background:#ddd;border-radius:4px}
-/* Responsive */
 @media(max-width:480px){
   .hd h1{font-size:1.2rem}
   .content{padding:10px}
@@ -130,7 +103,6 @@ tr:hover td{background:#fafafa}
 </head>
 <body>
 
-<!-- NOT FOUND -->
 <div id="not-found" class="hidden">
   <div style="text-align:center;padding:60px 20px">
     <div style="font-size:3rem">⚽</div>
@@ -139,13 +111,11 @@ tr:hover td{background:#fafafa}
   </div>
 </div>
 
-<!-- LOADING -->
 <div id="loading" style="text-align:center;padding:60px 20px;color:#999">
   <div style="width:32px;height:32px;border:3px solid #eee;border-top-color:#cc0000;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px"></div>
   กำลังโหลด...
 </div>
 
-<!-- APP -->
 <div id="app" class="hidden">
 
   <div class="hd">
@@ -168,10 +138,8 @@ tr:hover td{background:#fafafa}
     <div class="tab" id="tab-btn-status"   onclick="showTab('status')">🔍 เช็คสถานะ</div>
   </div>
 
-  <!-- ====== REGISTER TAB ====== -->
   <div id="tab-register" class="content">
 
-    <!-- Form -->
     <div id="reg-form">
       <div class="card">
         <div class="card-title">📋 กรอกข้อมูลลงทะเบียน</div>
@@ -198,13 +166,16 @@ tr:hover td{background:#fafafa}
       <div class="admin-link"><a href="#" onclick="showTab('admin');return false">แอดมิน</a></div>
     </div>
 
-    <!-- Success -->
     <div id="reg-success" class="hidden">
       <div class="card" style="text-align:center">
         <div style="font-size:2rem">✅</div>
         <div style="font-size:1.1rem;font-weight:700;color:#16a34a;margin-top:8px">ลงทะเบียนสำเร็จ!</div>
         <p style="font-size:.85rem;color:#666;margin-top:4px">บันทึกรหัสนี้ไว้เพื่อเช็คสถานะ</p>
         <div class="reg-code-box" id="s-code" style="margin-top:14px">——</div>
+        <div style="margin-top:10px;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;font-size:.88rem;color:#b91c1c;font-weight:600">
+          📸 แคปหน้าจอรหัส 6 หลักนี้เก็บไว้ด้วย!<br>
+          <span style="font-weight:400;color:#7f1d1d">ใช้รหัสนี้เช็คสถานะและเข้างาน</span>
+        </div>
         <div style="margin-top:12px;color:#666;font-size:.88rem">ยอดที่ต้องชำระ</div>
         <div class="amount-big" id="s-amount">0 บาท</div>
       </div>
@@ -240,7 +211,6 @@ tr:hover td{background:#fafafa}
 
   </div>
 
-  <!-- ====== STATUS TAB ====== -->
   <div id="tab-status" class="content hidden">
     <div class="card">
       <div class="card-title">🔍 เช็คสถานะการลงทะเบียน</div>
@@ -255,10 +225,8 @@ tr:hover td{background:#fafafa}
     <div id="status-result"></div>
   </div>
 
-  <!-- ====== ADMIN TAB ====== -->
   <div id="tab-admin" class="content hidden">
 
-    <!-- Login -->
     <div id="admin-login">
       <div class="card">
         <div class="card-title">🔐 เข้าสู่ระบบแอดมิน</div>
@@ -272,10 +240,8 @@ tr:hover td{background:#fafafa}
       </div>
     </div>
 
-    <!-- Dashboard -->
     <div id="admin-dash" class="hidden">
 
-      <!-- Stats -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
           <div class="card-title" style="margin:0">📊 สรุปยอด</div>
@@ -304,7 +270,6 @@ tr:hover td{background:#fafafa}
         </div>
       </div>
 
-      <!-- Quick check-in -->
       <div class="card">
         <div class="card-title">⚡ เช็คอินด่วน (กรอกรหัส)</div>
         <div class="checkin-row">
@@ -315,7 +280,6 @@ tr:hover td{background:#fafafa}
         </div>
       </div>
 
-      <!-- List -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <div style="font-weight:600">รายชื่อทั้งหมด</div>
@@ -340,7 +304,6 @@ tr:hover td{background:#fafafa}
         </div>
       </div>
 
-      <!-- Settings -->
       <div class="card">
         <div class="card-title">⚙️ ตั้งค่า</div>
         <div class="fg">
@@ -360,9 +323,8 @@ tr:hover td{background:#fafafa}
     </div>
   </div>
 
-</div><!-- /app -->
+</div>
 
-<!-- SLIP FULLSCREEN MODAL -->
 <div class="modal-bg" id="slip-modal" onclick="closeSlipModal()">
   <div onclick="event.stopPropagation()" style="background:#fff;border-radius:12px;padding:14px;max-width:90vw">
     <img id="slip-modal-img" style="max-width:80vw;max-height:80vh;display:block;border-radius:8px">
@@ -370,7 +332,6 @@ tr:hover td{background:#fafafa}
   </div>
 </div>
 
-<!-- CHECKIN CONFIRM MODAL -->
 <div class="modal-bg" id="checkin-modal">
   <div class="modal">
     <h3>ยืนยันเช็คอิน</h3>
@@ -382,7 +343,6 @@ tr:hover td{background:#fafafa}
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <style>
@@ -392,10 +352,8 @@ tr:hover td{background:#fafafa}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
-// ==================== CONFIG — แก้ค่านี้ก่อน ====================
 const SUPABASE_URL  = "https://udflsiujthiforoemgka.supabase.co";
 const SUPABASE_KEY  = "sb_publishable_hRqh0SvoG73r5P_QgIS08g_dPJfl9BL";
-// ================================================================
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -408,7 +366,6 @@ let curRegCode = '';
 let slipBlob = null;
 let sheetUrl = '';
 
-// ---- INIT ----
 window.onload = async () => {
   const p = new URLSearchParams(location.search);
   evSlug = p.get('event') || '';
@@ -440,7 +397,6 @@ function updateSeatBar(d) {
   document.getElementById('seats-fill').style.width = pct + '%';
 }
 
-// ---- TABS ----
 function showTab(name) {
   ['register','status','admin'].forEach(t => {
     document.getElementById('tab-' + t).classList.add('hidden');
@@ -453,7 +409,6 @@ function showTab(name) {
   if (name === 'admin' && adminPIN) loadAdmin();
 }
 
-// ---- REGISTER ----
 function calcTotal() {
   if (!evData) return;
   const seats = +document.getElementById('r-seats').value || 1;
@@ -484,7 +439,6 @@ async function doRegister() {
     document.getElementById('s-amount').textContent = total.toLocaleString() + ' บาท';
     document.getElementById('s-amount2').textContent = total.toLocaleString() + ' บาท';
 
-    // แสดงข้อมูลบัญชี
     const parts = (evData.promptpay_number || '').split('|');
     document.getElementById('s-bank').textContent    = parts[0] || '—';
     document.getElementById('s-account').textContent = parts[1] || '—';
@@ -511,7 +465,6 @@ function resetReg() {
   calcTotal();
 }
 
-// ---- SLIP ----
 function onSlipSelect(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -547,7 +500,6 @@ async function uploadSlip() {
   }
 }
 
-// ---- CHECK STATUS ----
 async function checkStatus() {
   const code = document.getElementById('chk-code').value.trim().toUpperCase();
   if (code.length < 6) { toast('กรุณากรอกรหัส 6 หลัก'); return; }
@@ -577,7 +529,7 @@ async function checkStatus() {
         ${row('ชื่อ', data.full_name)}
         ${row('จำนวนที่นั่ง', data.seats + ' ที่นั่ง')}
         ${row('ยอดชำระ', data.total_amount.toLocaleString() + ' บาท')}
-        ${row('รหัส', `<span style="font-weight:700;color:#cc0000;letter-spacing:.2em">${data.reg_code}</span>`)}
+        ${row('รหัส', '<span style="font-weight:700;color:#cc0000;letter-spacing:.2em">' + data.reg_code + '</span>')}
       </div>
     </div>`;
 
@@ -586,7 +538,6 @@ async function checkStatus() {
   }
 
   el.innerHTML = html;
-
 }
 
 function row(label, val) {
@@ -594,7 +545,6 @@ function row(label, val) {
     <span style="color:#777">${label}</span><span>${val}</span></div>`;
 }
 
-// ---- ADMIN ----
 async function doAdminLogin() {
   const pin = document.getElementById('admin-pin-input').value;
   if (!pin) return;
@@ -729,7 +679,6 @@ async function quickCheckin() {
   const r = allRegs.find(x => x.reg_code.toUpperCase() === code);
   if (r) { showCheckinModal(r.reg_code, r.full_name, r.seats, r.status); }
   else {
-    // not in local list — try direct
     const { data, error } = await sb.rpc('admin_check_in', { p_slug: evSlug, p_pin: adminPIN, p_reg_code: code });
     handleCheckinResult(data, error, code);
   }
@@ -772,11 +721,9 @@ function exportCSV() {
   a.click();
 }
 
-// ---- SLIP MODAL ----
 function openSlip(url) { document.getElementById('slip-modal-img').src = url; document.getElementById('slip-modal').classList.add('open'); }
 function closeSlipModal() { document.getElementById('slip-modal').classList.remove('open'); }
 
-// ---- GOOGLE SHEET SYNC ----
 async function syncSheet(action, reg) {
   if (!sheetUrl) return;
   try {
@@ -808,30 +755,6 @@ function doPost(e) {
 }`;
 }
 
-// ---- PROMPTPAY QR ----
-function buildPromptPayQR(phone, amount) {
-  let p = phone.replace(/\D/g,'');
-  if (p.startsWith('0')) p = '0066' + p.slice(1);
-  const acct = tlv('00','A000000677010111') + tlv('01', p);
-  let str = tlv('00','01') + tlv('01','12') + tlv('29', acct) +
-    tlv('53','764') + tlv('54', amount.toFixed(2)) + tlv('58','TH') +
-    tlv('59','PromptPay') + tlv('60','Bangkok') + '6304';
-  const crc = crc16(str);
-  return str + crc.toString(16).toUpperCase().padStart(4,'0');
-}
-
-function tlv(id, v) { return id + String(v.length).padStart(2,'0') + v; }
-
-function crc16(s) {
-  let c = 0xFFFF;
-  for (let i = 0; i < s.length; i++) {
-    c ^= s.charCodeAt(i) << 8;
-    for (let j = 0; j < 8; j++) c = (c & 0x8000) ? (c << 1) ^ 0x1021 : c << 1;
-  }
-  return c & 0xFFFF;
-}
-
-// ---- IMAGE COMPRESS ----
 function compressImg(file, maxW, quality, cb) {
   const reader = new FileReader();
   reader.onload = e => {
@@ -849,7 +772,6 @@ function compressImg(file, maxW, quality, cb) {
   reader.readAsDataURL(file);
 }
 
-// ---- UTILS ----
 function show(id) { document.getElementById(id)?.classList.remove('hidden'); }
 function hide(id) { document.getElementById(id)?.classList.add('hidden'); }
 
