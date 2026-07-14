@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">ลงทะเบียน</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Kanit',sans-serif;background:#f4f4f4;color:#222;min-height:100vh}
+/* Header */
+.hd{background:#cc0000;color:#fff;padding:18px 20px;text-align:center}
+.hd h1{font-size:1.5rem;font-weight:700}
+.hd p{font-size:.85rem;opacity:.9;margin-top:4px}
+/* Seat bar */
+.seat-bar{background:#fff;padding:10px 16px;border-bottom:1px solid #eee}
+.seat-bar-inner{max-width:620px;margin:0 auto}
+.seat-bar-labels{display:flex;justify-content:space-between;font-size:.82rem;color:#666;margin-bottom:5px}
+.progress{background:#e5e7eb;border-radius:999px;height:10px;overflow:hidden}
+.progress-fill{height:100%;background:#cc0000;border-radius:999px;transition:width .5s}
+/* Tabs */
+.tabs{display:flex;background:#fff;border-bottom:2px solid #cc0000;position:sticky;top:0;z-index:10}
+.tab{flex:1;padding:12px 4px;text-align:center;cursor:pointer;font-size:.9rem;font-weight:500;color:#777;transition:color .2s}
+.tab.active{color:#cc0000;border-bottom:3px solid #cc0000;margin-bottom:-2px}
+/* Content */
+.content{max-width:620px;margin:0 auto;padding:16px}
+/* Cards */
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.card-title{font-size:1rem;font-weight:600;color:#cc0000;margin-bottom:14px}
+/* Forms */
+.fg{margin-bottom:14px}
+label{display:block;font-size:.88rem;font-weight:500;margin-bottom:5px;color:#444}
+input,select,textarea{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:8px;font-family:'Kanit',sans-serif;font-size:.95rem;color:#222;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#cc0000}
+/* Buttons */
+.btn{display:inline-block;padding:12px 20px;border:none;border-radius:8px;font-family:'Kanit',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:opacity .2s;text-align:center}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-block{display:block;width:100%}
+.btn-red{background:#cc0000;color:#fff}
+.btn-gray{background:#eee;color:#444}
+.btn-green{background:#16a34a;color:#fff}
+.btn-sm{padding:6px 12px;font-size:.82rem;border-radius:6px}
+/* Badges */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
+.b-pending{background:#fef3c7;color:#92400e}
+.b-confirmed{background:#dcfce7;color:#166534}
+.b-checkedin{background:#dbeafe;color:#1e40af}
+/* Code display */
+.reg-code-box{font-size:2.4rem;font-weight:700;letter-spacing:.35em;color:#cc0000;text-align:center;padding:18px;background:#fff5f5;border-radius:10px;border:2px dashed #cc0000}
+/* Amount */
+.amount-big{font-size:1.8rem;font-weight:700;text-align:center;color:#222}
+/* QR */
+.qr-wrap{text-align:center;padding:16px 0}
+.qr-wrap canvas{border:1px solid #eee;border-radius:8px}
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-box{background:#f9f9f9;border-radius:10px;padding:12px;text-align:center}
+.stat-val{font-size:1.6rem;font-weight:700}
+.stat-lbl{font-size:.78rem;color:#777;margin-top:2px}
+.c-orange{color:#d97706}.c-green{color:#16a34a}.c-blue{color:#1d4ed8}.c-red{color:#cc0000}
+/* Upload */
+.upload-area{border:2px dashed #ccc;border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:border-color .2s}
+.upload-area:hover,.upload-area.has-file{border-color:#16a34a}
+/* Table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:540px}
+th{background:#f3f4f6;padding:9px 8px;text-align:left;font-weight:600;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+tr:hover td{background:#fafafa}
+/* Slip thumb */
+.slip-img{width:54px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer}
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:400px}
+.modal h3{font-size:1.05rem;font-weight:700;margin-bottom:12px}
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:11px 20px;border-radius:8px;font-size:.9rem;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+.toast.show{opacity:1}
+/* Summary row */
+.summary-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f5f5f5}
+.summary-row:last-child{border-bottom:none;font-weight:700;font-size:1.05rem}
+/* Notice */
+.notice{border-radius:8px;padding:12px 14px;font-size:.88rem}
+.notice-yellow{background:#fffbeb;border:1px solid #fbbf24;color:#78350f}
+.notice-green{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+/* Money summary */
+.money-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.money-box{border-radius:8px;padding:10px;text-align:center}
+.money-box .val{font-weight:700;font-size:1rem}
+.money-box .lbl{font-size:.78rem;color:#666;margin-top:2px}
+/* Filter btns */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter-btn{padding:5px 12px;border-radius:20px;font-size:.82rem;font-weight:500;cursor:pointer;border:1.5px solid #ddd;background:#fff;font-family:'Kanit',sans-serif;transition:all .2s}
+.filter-btn.active{background:#cc0000;color:#fff;border-color:#cc0000}
+/* Checkin quick input */
+.checkin-row{display:flex;gap:8px}
+.checkin-row input{flex:1}
+/* Admin link */
+.admin-link{text-align:center;margin-top:24px;margin-bottom:8px}
+.admin-link a{color:#bbb;font-size:.8rem;text-decoration:none}
+/* Clickable stat box */
+.stat-clickable{cursor:pointer;transition:box-shadow .15s,transform .1s}
+.stat-clickable:hover{box-shadow:0 0 0 2px #cc0000;transform:translateY(-1px)}
+.stat-clickable:active{transform:translateY(0)}
+/* Hidden */
+.hidden{display:none!important}
+/* Scrollbar hidden for table */
+.tbl-wrap::-webkit-scrollbar{height:4px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#ddd;border-radius:4px}
+/* Responsive */
+@media(max-width:480px){
+  .hd h1{font-size:1.2rem}
+  .content{padding:10px}
+  .card{padding:14px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat-val{font-size:1.3rem}
+  table{font-size:.78rem;min-width:0}
+  th,td{padding:7px 5px}
+  .slip-img{width:40px;height:40px}
+  .btn-sm{padding:5px 8px;font-size:.75rem}
+  .tabs .tab{font-size:.8rem;padding:10px 2px}
+  .seat-bar{padding:8px 12px}
+  .checkin-row{flex-direction:column}
+  .checkin-row .btn{width:100%}
+  .money-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NOT FOUND -->
+<div id="not-found" class="hidden">
+  <div style="text-align:center;padding:60px 20px">
+    <div style="font-size:3rem">⚽</div>
+    <h2 style="color:#cc0000;margin-top:12px">ไม่พบงานนี้</h2>
+    <p style="color:#888;margin-top:8px">กรุณาตรวจสอบลิงก์อีกครั้ง</p>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" style="text-align:center;padding:60px 20px;color:#999">
+  <div style="width:32px;height:32px;border:3px solid #eee;border-top-color:#cc0000;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px"></div>
+  กำลังโหลด...
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <div class="hd">
+    <h1 id="ev-name">—</h1>
+    <p id="ev-meta"></p>
+  </div>
+
+  <div class="seat-bar">
+    <div class="seat-bar-inner">
+      <div class="seat-bar-labels">
+        <span>ที่นั่งว่าง <strong id="seats-avail" class="c-red">—</strong> ที่</span>
+        <span>ทั้งหมด <span id="seats-cap">—</span> ที่</span>
+      </div>
+      <div class="progress"><div class="progress-fill" id="seats-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="tab-btn-register" onclick="showTab('register')">📝 ลงทะเบียน</div>
+    <div class="tab" id="tab-btn-status"   onclick="showTab('status')">🔍 เช็คสถานะ</div>
+  </div>
+
+  <!-- ====== REGISTER TAB ====== -->
+  <div id="tab-register" class="content">
+
+    <!-- Form -->
+    <div id="reg-form">
+      <div class="card">
+        <div class="card-title">📋 กรอกข้อมูลลงทะเบียน</div>
+        <div class="fg">
+          <label>ชื่อ-นามสกุล *</label>
+          <input type="text" id="r-name" placeholder="เช่น สมชาย ใจดี">
+        </div>
+        <div class="fg">
+          <label>จำนวนที่นั่ง *</label>
+          <select id="r-seats" onchange="calcTotal()">
+            <option value="1">1 ที่นั่ง</option><option value="2">2 ที่นั่ง</option>
+            <option value="3">3 ที่นั่ง</option><option value="4">4 ที่นั่ง</option>
+            <option value="5">5 ที่นั่ง</option><option value="6">6 ที่นั่ง</option>
+            <option value="7">7 ที่นั่ง</option><option value="8">8 ที่นั่ง</option>
+            <option value="9">9 ที่นั่ง</option><option value="10">10 ที่นั่ง</option>
+          </select>
+        </div>
+        <div style="background:#f8f8f8;border-radius:8px;padding:12px;margin-bottom:14px">
+          <div class="summary-row"><span style="color:#666">ราคาต่อที่นั่ง</span><span id="r-price">—</span></div>
+          <div class="summary-row"><span>ยอดรวมที่ต้องชำระ</span><span id="r-total" class="c-red">—</span></div>
+        </div>
+        <button class="btn btn-red btn-block" id="reg-submit-btn" onclick="doRegister()">ยืนยันลงทะเบียน →</button>
+      </div>
+      <div class="admin-link"><a href="#" onclick="showTab('admin');return false">แอดมิน</a></div>
+    </div>
+
+    <!-- Success -->
+    <div id="reg-success" class="hidden">
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem">✅</div>
+        <div style="font-size:1.1rem;font-weight:700;color:#16a34a;margin-top:8px">ลงทะเบียนสำเร็จ!</div>
+        <p style="font-size:.85rem;color:#666;margin-top:4px">บันทึกรหัสนี้ไว้เพื่อเช็คสถานะ</p>
+        <div class="reg-code-box" id="s-code" style="margin-top:14px">——</div>
+        <div style="margin-top:12px;color:#666;font-size:.88rem">ยอดที่ต้องชำระ</div>
+        <div class="amount-big" id="s-amount">0 บาท</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💳 ชำระเงิน — โอนเข้าบัญชี</div>
+        <div id="payment-info-box" style="background:#f8f8f8;border-radius:10px;padding:16px;display:grid;gap:8px">
+          <div style="display:flex;justify-content:space-between"><span style="color:#666">ธนาคาร</span><strong id="s-bank">—</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#666">เลขที่บัญชี</span><strong id="s-account" style="letter-spacing:.05em">—</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#666">ชื่อบัญชี</span><strong id="s-accname">—</strong></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:8px;margin-top:4px"><span style="color:#666">ยอดโอน</span><strong id="s-amount2" style="color:#cc0000;font-size:1.1rem">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📎 แนบสลิปโอนเงิน</div>
+        <p style="font-size:.85rem;color:#666;margin-bottom:12px">ช่วยให้แอดมินตรวจสอบได้เร็วขึ้น</p>
+        <div class="upload-area" id="upload-area" onclick="document.getElementById('slip-input').click()">
+          <div id="upload-placeholder"><div style="font-size:2rem">📷</div><p style="color:#888;margin-top:6px">แตะเพื่อเลือกรูปสลิป</p><p style="font-size:.78rem;color:#bbb;margin-top:4px">JPG, PNG — ย่อขนาดอัตโนมัติ</p></div>
+          <div id="upload-preview" class="hidden"><img id="slip-preview" style="max-width:180px;max-height:180px;border-radius:8px"><p style="color:#16a34a;font-weight:500;margin-top:8px">✓ เลือกรูปแล้ว</p></div>
+        </div>
+        <input type="file" id="slip-input" accept="image/*" class="hidden" onchange="onSlipSelect(event)">
+        <button class="btn btn-green btn-block" id="upload-btn" style="margin-top:10px" onclick="uploadSlip()">ส่งสลิป</button>
+        <div id="upload-msg" style="text-align:center;margin-top:8px;font-size:.88rem"></div>
+      </div>
+
+      <div class="notice notice-yellow">
+        ⏳ รอแอดมินตรวจสอบสลิปและยืนยัน — กลับมาเช็คสถานะได้ที่แท็บ "เช็คสถานะ" โดยใช้รหัส <strong id="s-code2">——</strong>
+      </div>
+
+      <button class="btn btn-gray btn-block" style="margin-top:12px" onclick="resetReg()">+ ลงทะเบียนคนอื่น</button>
+    </div>
+
+  </div>
+
+  <!-- ====== STATUS TAB ====== -->
+  <div id="tab-status" class="content hidden">
+    <div class="card">
+      <div class="card-title">🔍 เช็คสถานะการลงทะเบียน</div>
+      <div class="fg">
+        <label>รหัสลงทะเบียน</label>
+        <input type="text" id="chk-code" placeholder="กรอกรหัส 6 หลัก" maxlength="6"
+          style="text-transform:uppercase;letter-spacing:.2em;font-size:1.2rem;text-align:center"
+          onkeydown="if(event.key==='Enter')checkStatus()">
+      </div>
+      <button class="btn btn-red btn-block" onclick="checkStatus()">ตรวจสอบ</button>
+    </div>
+    <div id="status-result"></div>
+  </div>
+
+  <!-- ====== ADMIN TAB ====== -->
+  <div id="tab-admin" class="content hidden">
+
+    <!-- Login -->
+    <div id="admin-login">
+      <div class="card">
+        <div class="card-title">🔐 เข้าสู่ระบบแอดมิน</div>
+        <div class="fg">
+          <label>PIN แอดมิน</label>
+          <input type="password" id="admin-pin-input" placeholder="กรอก PIN"
+            onkeydown="if(event.key==='Enter')doAdminLogin()">
+        </div>
+        <button class="btn btn-red btn-block" onclick="doAdminLogin()">เข้าสู่ระบบ</button>
+        <div id="admin-login-err" style="color:#cc0000;text-align:center;margin-top:8px;font-size:.88rem"></div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="admin-dash" class="hidden">
+
+      <!-- Stats -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div class="card-title" style="margin:0">📊 สรุปยอด</div>
+          <button class="btn btn-gray btn-sm" onclick="loadAdmin()">↻ รีเฟรช</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box stat-clickable" onclick="jumpToFilter('all')"><div class="stat-val c-red" id="st-regs">—</div><div class="stat-lbl">รายชื่อทั้งหมด</div></div>
+          <div class="stat-box stat-clickable" onclick="jumpToFilter('all')"><div class="stat-val" id="st-seats">—</div><div class="stat-lbl">ที่นั่งที่จอง</div></div>
+          <div class="stat-box stat-clickable" onclick="jumpToFilter('pending')" style="border:2px solid transparent"><div class="stat-val c-orange" id="st-pending">—</div><div class="stat-lbl">รอตรวจสอบ</div></div>
+          <div class="stat-box stat-clickable" onclick="jumpToFilter('confirmed')"><div class="stat-val c-green" id="st-confirmed">—</div><div class="stat-lbl">ยืนยันแล้ว</div></div>
+        </div>
+        <div class="money-row">
+          <div class="money-box" style="background:#f0fdf4">
+            <div class="val c-green" id="st-conf-amount">—</div><div class="lbl">ยืนยันแล้ว</div>
+          </div>
+          <div class="money-box" style="background:#fffbeb">
+            <div class="val c-orange" id="st-pend-amount">—</div><div class="lbl">รอตรวจสอบ</div>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;color:#666;margin-bottom:5px">
+            <span>เช็คอินแล้ว <span id="st-checkedin">0</span> คน</span>
+            <span>จาก <span id="st-cap">—</span> ที่</span>
+          </div>
+          <div class="progress"><div class="progress-fill" id="checkin-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Quick check-in -->
+      <div class="card">
+        <div class="card-title">⚡ เช็คอินด่วน (กรอกรหัส)</div>
+        <div class="checkin-row">
+          <input type="text" id="quick-code" placeholder="รหัส 6 หลัก" maxlength="6"
+            style="text-transform:uppercase;letter-spacing:.15em;font-size:1.1rem"
+            onkeydown="if(event.key==='Enter')quickCheckin()">
+          <button class="btn btn-red" onclick="quickCheckin()">เช็คอิน</button>
+        </div>
+      </div>
+
+      <!-- List -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-weight:600">รายชื่อทั้งหมด</div>
+          <button class="btn btn-gray btn-sm" onclick="exportCSV()">📥 CSV</button>
+        </div>
+        <div class="fg" style="margin-bottom:10px">
+          <input type="text" id="search" placeholder="🔍 ค้นหาชื่อหรือรหัส…" oninput="renderTable()">
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-f="all"       onclick="setFilter(this)">ทั้งหมด</button>
+          <button class="filter-btn"        data-f="pending"   onclick="setFilter(this)">รอตรวจ</button>
+          <button class="filter-btn"        data-f="confirmed" onclick="setFilter(this)">ยืนยันแล้ว</button>
+          <button class="filter-btn"        data-f="checked_in" onclick="setFilter(this)">เช็คอิน</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>รหัส</th><th>ชื่อ</th><th>ที่นั่ง</th><th>ยอด</th><th>สถานะ</th><th>สลิป</th><th>จัดการ</th>
+            </tr></thead>
+            <tbody id="reg-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="card">
+        <div class="card-title">⚙️ ตั้งค่า</div>
+        <div class="fg">
+          <label>URL Google Apps Script (ซิงก์ Google Sheet)</label>
+          <input type="url" id="sheet-url" placeholder="https://script.google.com/macros/s/…/exec">
+        </div>
+        <button class="btn btn-gray btn-sm" onclick="saveSheetUrl()" style="margin-bottom:16px">บันทึก URL</button>
+
+        <details>
+          <summary style="cursor:pointer;color:#cc0000;font-size:.88rem;font-weight:500;margin-bottom:8px">📋 โค้ด Google Apps Script (คลิกเพื่อดู/copy)</summary>
+          <pre id="apps-script-box" style="background:#1e1e1e;color:#d4d4d4;padding:14px;border-radius:8px;font-size:.78rem;overflow-x:auto;white-space:pre;margin-top:8px;line-height:1.5"></pre>
+        </details>
+
+        <button class="btn btn-gray btn-block" style="margin-top:14px" onclick="adminLogout()">ออกจากระบบแอดมิน</button>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- SLIP FULLSCREEN MODAL -->
+<div class="modal-bg" id="slip-modal" onclick="closeSlipModal()">
+  <div onclick="event.stopPropagation()" style="background:#fff;border-radius:12px;padding:14px;max-width:90vw">
+    <img id="slip-modal-img" style="max-width:80vw;max-height:80vh;display:block;border-radius:8px">
+    <button class="btn btn-gray btn-block" style="margin-top:10px" onclick="closeSlipModal()">ปิด</button>
+  </div>
+</div>
+
+<!-- CHECKIN CONFIRM MODAL -->
+<div class="modal-bg" id="checkin-modal">
+  <div class="modal">
+    <h3>ยืนยันเช็คอิน</h3>
+    <div id="checkin-modal-body" style="color:#444;line-height:1.8;margin-bottom:18px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-gray" style="flex:1" onclick="closeCheckinModal()">ยกเลิก</button>
+      <button class="btn btn-red"  style="flex:1" id="checkin-ok-btn">เช็คอิน ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+// ==================== CONFIG — แก้ค่านี้ก่อน ====================
+const SUPABASE_URL  = "https://udflsiujthiforoemgka.supabase.co";
+const SUPABASE_KEY  = "sb_publishable_hRqh0SvoG73r5P_QgIS08g_dPJfl9BL";
+// ================================================================
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let evSlug = '';
+let evData = null;
+let adminPIN = '';
+let allRegs = [];
+let curFilter = 'all';
+let curRegCode = '';
+let slipBlob = null;
+let sheetUrl = '';
+
+// ---- INIT ----
+window.onload = async () => {
+  const p = new URLSearchParams(location.search);
+  evSlug = p.get('event') || '';
+  if (!evSlug) { show('not-found'); hide('loading'); return; }
+  await loadEvent();
+};
+
+async function loadEvent() {
+  const { data, error } = await sb.rpc('get_event', { p_slug: evSlug });
+  hide('loading');
+  if (error || !data || !data.success) { show('not-found'); return; }
+  evData = data;
+  document.getElementById('page-title').textContent = data.name;
+  document.getElementById('ev-name').textContent = data.name;
+  const meta = [data.event_date && '📅 ' + data.event_date, data.venue && '📍 ' + data.venue].filter(Boolean).join('  ·  ');
+  document.getElementById('ev-meta').textContent = meta;
+  updateSeatBar(data);
+  calcTotal();
+  show('app');
+}
+
+function updateSeatBar(d) {
+  const used = d.all_seats || 0;
+  const cap  = d.capacity;
+  const avail = Math.max(0, cap - used);
+  const pct  = cap > 0 ? Math.min(100, Math.round(used / cap * 100)) : 0;
+  document.getElementById('seats-avail').textContent = avail;
+  document.getElementById('seats-cap').textContent = cap;
+  document.getElementById('seats-fill').style.width = pct + '%';
+}
+
+// ---- TABS ----
+function showTab(name) {
+  ['register','status','admin'].forEach(t => {
+    document.getElementById('tab-' + t).classList.add('hidden');
+    const btn = document.getElementById('tab-btn-' + t);
+    if (btn) btn.classList.remove('active');
+  });
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  const btn = document.getElementById('tab-btn-' + name);
+  if (btn) btn.classList.add('active');
+  if (name === 'admin' && adminPIN) loadAdmin();
+}
+
+// ---- REGISTER ----
+function calcTotal() {
+  if (!evData) return;
+  const seats = +document.getElementById('r-seats').value || 1;
+  const price = evData.price_per_seat;
+  document.getElementById('r-price').textContent = price.toLocaleString() + ' บาท';
+  document.getElementById('r-total').textContent = (price * seats).toLocaleString() + ' บาท';
+}
+
+async function doRegister() {
+  const name  = document.getElementById('r-name').value.trim();
+  const seats = +document.getElementById('r-seats').value;
+  if (!name) { toast('กรุณากรอกชื่อ-นามสกุล'); return; }
+
+  const btn = document.getElementById('reg-submit-btn');
+  btn.disabled = true; btn.textContent = 'กำลังดำเนินการ…';
+
+  try {
+    const { data, error } = await sb.rpc('register_attendee', {
+      p_slug: evSlug, p_full_name: name, p_seats: seats
+    });
+    if (error || !data.success) { toast(data?.error || 'เกิดข้อผิดพลาด'); return; }
+
+    curRegCode = data.reg_code;
+    const total = data.total_amount;
+
+    document.getElementById('s-code').textContent  = curRegCode;
+    document.getElementById('s-code2').textContent = curRegCode;
+    document.getElementById('s-amount').textContent = total.toLocaleString() + ' บาท';
+    document.getElementById('s-amount2').textContent = total.toLocaleString() + ' บาท';
+
+    // แสดงข้อมูลบัญชี
+    const parts = (evData.promptpay_number || '').split('|');
+    document.getElementById('s-bank').textContent    = parts[0] || '—';
+    document.getElementById('s-account').textContent = parts[1] || '—';
+    document.getElementById('s-accname').textContent = parts[2] || '—';
+
+    hide('reg-form');
+    show('reg-success');
+
+    await loadEvent();
+    syncSheet('register', { reg_code: curRegCode, full_name: name, seats, total_amount: total, status: 'pending' });
+  } finally {
+    btn.disabled = false; btn.textContent = 'ยืนยันลงทะเบียน →';
+  }
+}
+
+function resetReg() {
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-seats').value = '1';
+  slipBlob = null; curRegCode = '';
+  document.getElementById('upload-area').classList.remove('has-file');
+  show('upload-placeholder'); hide('upload-preview');
+  document.getElementById('upload-msg').innerHTML = '';
+  hide('reg-success'); show('reg-form');
+  calcTotal();
+}
+
+// ---- SLIP ----
+function onSlipSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  compressImg(file, 900, 0.75, blob => {
+    slipBlob = blob;
+    document.getElementById('slip-preview').src = URL.createObjectURL(blob);
+    hide('upload-placeholder'); show('upload-preview');
+    document.getElementById('upload-area').classList.add('has-file');
+  });
+}
+
+async function uploadSlip() {
+  if (!slipBlob)    { toast('กรุณาเลือกรูปสลิปก่อน'); return; }
+  if (!curRegCode)  { toast('ไม่พบรหัสลงทะเบียน'); return; }
+
+  const btn = document.getElementById('upload-btn');
+  btn.disabled = true; btn.textContent = 'กำลังอัพโหลด…';
+  document.getElementById('upload-msg').innerHTML = '';
+
+  try {
+    const path = `${evSlug}/${curRegCode}_${Date.now()}.jpg`;
+    const { error: upErr } = await sb.storage.from('slips').upload(path, slipBlob, { contentType: 'image/jpeg', upsert: true });
+    if (upErr) throw upErr;
+
+    const { data, error } = await sb.rpc('update_slip', { p_slug: evSlug, p_reg_code: curRegCode, p_slip_path: path });
+    if (error || !data.success) throw new Error(data?.error || 'บันทึกไม่สำเร็จ');
+
+    document.getElementById('upload-msg').innerHTML = '<span style="color:#16a34a">✓ ส่งสลิปสำเร็จแล้ว! แอดมินจะตรวจสอบเร็วๆ นี้</span>';
+  } catch (err) {
+    document.getElementById('upload-msg').innerHTML = '<span style="color:#cc0000">เกิดข้อผิดพลาด: ' + err.message + '</span>';
+  } finally {
+    btn.disabled = false; btn.textContent = 'ส่งสลิป';
+  }
+}
+
+// ---- CHECK STATUS ----
+async function checkStatus() {
+  const code = document.getElementById('chk-code').value.trim().toUpperCase();
+  if (code.length < 6) { toast('กรุณากรอกรหัส 6 หลัก'); return; }
+
+  const { data, error } = await sb.rpc('get_registration_status', { p_slug: evSlug, p_reg_code: code });
+  const el = document.getElementById('status-result');
+
+  if (error || !data || !data.success) {
+    el.innerHTML = `<div class="card" style="text-align:center;color:#cc0000"><div style="font-size:2rem">❌</div><p style="margin-top:8px">${data?.error || 'ไม่พบรหัสนี้'}</p></div>`;
+    return;
+  }
+
+  const sMap = {
+    pending:    { icon:'⏳', label:'รอตรวจสอบ',        cls:'b-pending',   bg:'#fffbeb', c:'#92400e' },
+    confirmed:  { icon:'✅', label:'ยืนยันจ่ายแล้ว',   cls:'b-confirmed', bg:'#f0fdf4', c:'#166534' },
+    checked_in: { icon:'🎉', label:'เช็คอินแล้ว',       cls:'b-checkedin', bg:'#eff6ff', c:'#1e40af' }
+  };
+  const s = sMap[data.status] || sMap.pending;
+
+  let html = `
+    <div class="card">
+      <div style="text-align:center;background:${s.bg};border-radius:10px;padding:16px;margin-bottom:14px">
+        <div style="font-size:2rem">${s.icon}</div>
+        <div style="font-weight:700;color:${s.c};font-size:1.05rem;margin-top:4px">${s.label}</div>
+      </div>
+      <div style="display:grid;gap:8px">
+        ${row('ชื่อ', data.full_name)}
+        ${row('จำนวนที่นั่ง', data.seats + ' ที่นั่ง')}
+        ${row('ยอดชำระ', data.total_amount.toLocaleString() + ' บาท')}
+        ${row('รหัส', `<span style="font-weight:700;color:#cc0000;letter-spacing:.2em">${data.reg_code}</span>`)}
+      </div>
+    </div>`;
+
+  if (data.status === 'pending') {
+    html += `<div class="notice notice-yellow" style="margin-top:0">⏳ รอแอดมินตรวจสอบสลิปและยืนยันการชำระ — กลับมาตรวจสอบอีกครั้งในภายหลัง</div>`;
+  }
+
+  el.innerHTML = html;
+
+}
+
+function row(label, val) {
+  return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f5f5f5">
+    <span style="color:#777">${label}</span><span>${val}</span></div>`;
+}
+
+// ---- ADMIN ----
+async function doAdminLogin() {
+  const pin = document.getElementById('admin-pin-input').value;
+  if (!pin) return;
+
+  const { data, error } = await sb.rpc('admin_login', { p_slug: evSlug, p_pin: pin });
+  if (error || !data || !data.success) {
+    document.getElementById('admin-login-err').textContent = data?.error || 'PIN ไม่ถูกต้อง';
+    return;
+  }
+  adminPIN = pin;
+  hide('admin-login'); show('admin-dash');
+  document.getElementById('apps-script-box').textContent = appsScriptCode();
+  loadAdmin();
+}
+
+function adminLogout() {
+  adminPIN = ''; allRegs = [];
+  hide('admin-dash'); show('admin-login');
+  document.getElementById('admin-pin-input').value = '';
+  document.getElementById('admin-login-err').textContent = '';
+}
+
+async function loadAdmin() {
+  const { data, error } = await sb.rpc('admin_get_registrations', { p_slug: evSlug, p_pin: adminPIN });
+  if (error || !data || !data.success) { toast('โหลดข้อมูลไม่ได้: ' + (data?.error || '')); return; }
+
+  allRegs = data.registrations || [];
+  sheetUrl = data.event?.google_sheet_url || '';
+  document.getElementById('sheet-url').value = sheetUrl;
+
+  const s = data.stats;
+  document.getElementById('st-regs').textContent = s.total_regs;
+  document.getElementById('st-seats').textContent = s.total_seats;
+  document.getElementById('st-pending').textContent = s.pending_count;
+  document.getElementById('st-confirmed').textContent = s.confirmed_count + s.checkedin_count;
+  document.getElementById('st-checkedin').textContent = s.checkedin_count;
+  document.getElementById('st-cap').textContent = s.capacity;
+  document.getElementById('st-conf-amount').textContent = s.confirmed_amount.toLocaleString() + ' บาท';
+  document.getElementById('st-pend-amount').textContent = s.pending_amount.toLocaleString() + ' บาท';
+
+  const pct = s.capacity > 0 ? Math.round(s.checkedin_count / s.capacity * 100) : 0;
+  document.getElementById('checkin-bar').style.width = pct + '%';
+
+  renderTable();
+}
+
+function setFilter(el) {
+  curFilter = el.dataset.f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderTable();
+}
+
+function jumpToFilter(f) {
+  curFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.f === f);
+  });
+  renderTable();
+  document.getElementById('reg-tbody').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTable() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const rows = allRegs.filter(r => {
+    const ms = !q || r.full_name.toLowerCase().includes(q) || r.reg_code.toLowerCase().includes(q);
+    const mf = curFilter === 'all' || r.status === curFilter;
+    return ms && mf;
+  });
+
+  const statusBadge = { pending:'<span class="badge b-pending">รอตรวจ</span>', confirmed:'<span class="badge b-confirmed">ยืนยันแล้ว</span>', checked_in:'<span class="badge b-checkedin">เช็คอิน</span>' };
+
+  if (!rows.length) {
+    document.getElementById('reg-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#aaa;padding:20px">ไม่พบรายการ</td></tr>';
+    return;
+  }
+
+  document.getElementById('reg-tbody').innerHTML = rows.map(r => {
+    let slipHtml = '—';
+    if (r.slip_path) {
+      const { data: ud } = sb.storage.from('slips').getPublicUrl(r.slip_path);
+      slipHtml = `<img class="slip-img" src="${ud.publicUrl}" onclick="openSlip('${ud.publicUrl}')">`;
+    }
+
+    let action = '';
+    if (r.status === 'pending') {
+      action = `<button class="btn btn-green btn-sm" onclick="confirmPay('${r.reg_code}')">✓ ยืนยันจ่าย</button>`;
+    } else if (r.status === 'confirmed') {
+      action = `<button class="btn btn-red btn-sm" onclick="showCheckinModal('${r.reg_code}','${r.full_name.replace(/'/g,'&apos;')}',${r.seats},'${r.status}')">เช็คอิน</button>`;
+    } else {
+      const t = r.checked_in_at ? new Date(r.checked_in_at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}) : '';
+      action = `<span style="color:#888;font-size:.8rem">✓ ${t}</span>`;
+    }
+
+    return `<tr>
+      <td><code style="color:#cc0000;letter-spacing:.1em;font-size:.88rem">${r.reg_code}</code></td>
+      <td>${r.full_name}</td>
+      <td style="text-align:center">${r.seats}</td>
+      <td>${r.total_amount.toLocaleString()}</td>
+      <td>${statusBadge[r.status] || r.status}</td>
+      <td>${slipHtml}</td>
+      <td>${action}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function confirmPay(code) {
+  if (!confirm('ยืนยันการชำระเงินของรหัส ' + code + '?')) return;
+  const { data, error } = await sb.rpc('admin_confirm_payment', { p_slug: evSlug, p_pin: adminPIN, p_reg_code: code });
+  if (error || !data.success) { toast('ไม่สำเร็จ: ' + (data?.error || '')); return; }
+  toast('✓ ยืนยันสำเร็จ!');
+  const r = allRegs.find(x => x.reg_code === code);
+  if (r) { r.status = 'confirmed'; r.confirmed_at = new Date().toISOString(); syncSheet('confirm', r); }
+  await loadAdmin();
+}
+
+let checkinCode = '';
+function showCheckinModal(code, name, seats, status) {
+  checkinCode = code;
+  let body = `<div><strong>ชื่อ:</strong> ${name}</div><div><strong>จำนวน:</strong> ${seats} ที่นั่ง</div><div><strong>รหัส:</strong> <code style="color:#cc0000">${code}</code></div>`;
+  if (status === 'pending') body += `<div class="notice notice-yellow" style="margin-top:10px">⚠️ ยังไม่ได้ยืนยันจ่ายเงิน! แน่ใจว่าจะเช็คอินเลยหรือ?</div>`;
+  document.getElementById('checkin-modal-body').innerHTML = body;
+  document.getElementById('checkin-ok-btn').onclick = () => doCheckin(code);
+  document.getElementById('checkin-modal').classList.add('open');
+}
+
+function closeCheckinModal() { document.getElementById('checkin-modal').classList.remove('open'); }
+
+async function quickCheckin() {
+  const code = document.getElementById('quick-code').value.trim().toUpperCase();
+  if (!code || code.length < 6) { toast('กรุณากรอกรหัส 6 หลัก'); return; }
+  const r = allRegs.find(x => x.reg_code.toUpperCase() === code);
+  if (r) { showCheckinModal(r.reg_code, r.full_name, r.seats, r.status); }
+  else {
+    // not in local list — try direct
+    const { data, error } = await sb.rpc('admin_check_in', { p_slug: evSlug, p_pin: adminPIN, p_reg_code: code });
+    handleCheckinResult(data, error, code);
+  }
+  document.getElementById('quick-code').value = '';
+}
+
+async function doCheckin(code) {
+  closeCheckinModal();
+  const { data, error } = await sb.rpc('admin_check_in', { p_slug: evSlug, p_pin: adminPIN, p_reg_code: code });
+  handleCheckinResult(data, error, code);
+}
+
+async function handleCheckinResult(data, error, code) {
+  if (error) { toast('เกิดข้อผิดพลาด'); return; }
+  if (data.warning === 'not_paid') {
+    showCheckinModal(data.reg_code, data.full_name, data.seats, 'pending');
+    return;
+  }
+  if (!data.success) { toast(data.error || 'ไม่สำเร็จ'); return; }
+  toast('✓ เช็คอิน ' + data.full_name + ' สำเร็จ!', 3000);
+  const r = allRegs.find(x => x.reg_code === code);
+  if (r) { r.status = 'checked_in'; r.checked_in_at = new Date().toISOString(); syncSheet('checkin', r); }
+  await loadAdmin();
+}
+
+async function saveSheetUrl() {
+  const url = document.getElementById('sheet-url').value.trim();
+  const { data, error } = await sb.rpc('admin_update_sheet_url', { p_slug: evSlug, p_pin: adminPIN, p_sheet_url: url });
+  if (error || !data.success) { toast('บันทึกไม่สำเร็จ'); return; }
+  sheetUrl = url; toast('✓ บันทึก URL สำเร็จ!');
+}
+
+function exportCSV() {
+  const headers = ['รหัส','ชื่อ','ที่นั่ง','ยอด (บาท)','สถานะ','ลงทะเบียนเมื่อ','ยืนยันเมื่อ','เช็คอินเมื่อ'];
+  const sl = { pending:'รอตรวจ', confirmed:'ยืนยันแล้ว', checked_in:'เช็คอินแล้ว' };
+  const fmt = iso => iso ? new Date(iso).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}) : '';
+  const rows = allRegs.map(r => [r.reg_code, r.full_name, r.seats, r.total_amount, sl[r.status]||r.status, fmt(r.created_at), fmt(r.confirmed_at), fmt(r.checked_in_at)]);
+  const csv = [headers,...rows].map(row => row.map(v => `"${v??''}"`).join(',')).join('\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})), download: `${evSlug}_${new Date().toISOString().slice(0,10)}.csv` });
+  a.click();
+}
+
+// ---- SLIP MODAL ----
+function openSlip(url) { document.getElementById('slip-modal-img').src = url; document.getElementById('slip-modal').classList.add('open'); }
+function closeSlipModal() { document.getElementById('slip-modal').classList.remove('open'); }
+
+// ---- GOOGLE SHEET SYNC ----
+async function syncSheet(action, reg) {
+  if (!sheetUrl) return;
+  try {
+    fetch(sheetUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, event: evSlug, ...reg }) });
+  } catch(e) {}
+}
+
+function appsScriptCode() {
+return `// วาง code นี้ใน Google Apps Script
+// แล้ว Deploy > New deployment > Web app
+// Execute as: Me, Who has access: Anyone
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(['เวลา','action','รหัส','ชื่อ','ที่นั่ง','ยอด','สถานะ','งาน']);
+    }
+    sh.appendRow([
+      new Date().toLocaleString('th-TH'),
+      d.action, d.reg_code, d.full_name,
+      d.seats, d.total_amount, d.status, d.event
+    ]);
+    return ContentService.createTextOutput('OK');
+  } catch(err) {
+    return ContentService.createTextOutput('Error: ' + err);
+  }
+}`;
+}
+
+// ---- PROMPTPAY QR ----
+function buildPromptPayQR(phone, amount) {
+  let p = phone.replace(/\D/g,'');
+  if (p.startsWith('0')) p = '0066' + p.slice(1);
+  const acct = tlv('00','A000000677010111') + tlv('01', p);
+  let str = tlv('00','01') + tlv('01','12') + tlv('29', acct) +
+    tlv('53','764') + tlv('54', amount.toFixed(2)) + tlv('58','TH') +
+    tlv('59','PromptPay') + tlv('60','Bangkok') + '6304';
+  const crc = crc16(str);
+  return str + crc.toString(16).toUpperCase().padStart(4,'0');
+}
+
+function tlv(id, v) { return id + String(v.length).padStart(2,'0') + v; }
+
+function crc16(s) {
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) c = (c & 0x8000) ? (c << 1) ^ 0x1021 : c << 1;
+  }
+  return c & 0xFFFF;
+}
+
+// ---- IMAGE COMPRESS ----
+function compressImg(file, maxW, quality, cb) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      cv.toBlob(cb, 'image/jpeg', quality);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---- UTILS ----
+function show(id) { document.getElementById(id)?.classList.remove('hidden'); }
+function hide(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+let toastTimer;
+function toast(msg, ms = 2500) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+</script>
+</body>
+</html>

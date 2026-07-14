@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เช็คอิน</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Kanit',sans-serif;background:#111;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.hd{background:#cc0000;padding:14px 20px;text-align:center}
+.hd h1{font-size:1.2rem;font-weight:700}
+.hd p{font-size:.82rem;opacity:.85;margin-top:2px}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:20px;padding-top:24px}
+/* Login */
+.login-box{background:#1e1e1e;border-radius:14px;padding:24px;width:100%;max-width:380px}
+.login-box h2{font-size:1rem;font-weight:600;margin-bottom:16px;color:#ccc}
+input{width:100%;padding:12px 16px;border:1.5px solid #333;border-radius:8px;font-family:'Kanit',sans-serif;font-size:1rem;color:#fff;background:#2a2a2a;transition:border-color .2s}
+input:focus{outline:none;border-color:#cc0000}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:8px;font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;margin-top:12px;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-red{background:#cc0000;color:#fff}
+.btn-gray{background:#333;color:#ccc}
+.btn-green{background:#16a34a;color:#fff}
+.err{color:#ff6b6b;font-size:.88rem;text-align:center;margin-top:8px}
+/* Checkin box */
+.checkin-box{width:100%;max-width:420px}
+.ev-name{font-size:1rem;font-weight:600;color:#ccc;margin-bottom:16px;text-align:center}
+/* Mode tabs */
+.mode-tabs{display:flex;background:#1e1e1e;border-radius:10px;padding:4px;margin-bottom:16px;gap:4px}
+.mode-tab{flex:1;padding:10px;text-align:center;border-radius:7px;cursor:pointer;font-size:.9rem;font-weight:600;color:#777;transition:all .2s}
+.mode-tab.active{background:#cc0000;color:#fff}
+/* Code input */
+.code-input{font-size:2rem;font-weight:700;letter-spacing:.3em;text-align:center;text-transform:uppercase;padding:16px;border:2px solid #444;border-radius:12px;background:#1e1e1e;color:#fff;width:100%}
+.code-input:focus{border-color:#cc0000;outline:none}
+/* Name search */
+.name-search-input{font-size:1.1rem;padding:14px 16px;border:2px solid #444;border-radius:12px;background:#1e1e1e;color:#fff;width:100%}
+.name-search-input:focus{border-color:#cc0000;outline:none}
+/* Search results list */
+.search-results{margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.search-item{background:#1e1e1e;border:1.5px solid #333;border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;transition:border-color .2s;display:flex;justify-content:space-between;align-items:center}
+.search-item:hover{border-color:#cc0000}
+.search-item .si-name{font-weight:600;font-size:1rem}
+.search-item .si-sub{font-size:.82rem;color:#888;margin-top:3px}
+.si-badge{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;margin-left:8px}
+.si-confirmed{background:#14532d;color:#86efac}
+.si-pending{background:#78350f;color:#fbbf24}
+.si-checked_in{background:#374151;color:#9ca3af}
+/* Preview card */
+.preview-card{margin-top:16px;border-radius:12px;padding:20px;background:#1e3a5f;border:2px solid #2563eb;text-align:center;display:none}
+.preview-card.show{display:block}
+.p-name{font-size:1.5rem;font-weight:700;margin-top:4px}
+.p-code{font-size:.85rem;color:#93c5fd;letter-spacing:.15em;margin-top:4px}
+.p-seats{font-size:1rem;color:#93c5fd;margin-top:4px}
+.p-status{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:600;margin-top:8px}
+.s-confirmed{background:#14532d;color:#86efac}
+.s-pending{background:#78350f;color:#fbbf24}
+.s-checked_in{background:#374151;color:#9ca3af}
+.confirm-btn{margin-top:14px;padding:16px;font-size:1.1rem}
+/* Result */
+.result{margin-top:16px;border-radius:12px;padding:20px;text-align:center;display:none}
+.result.show{display:block}
+.result-icon{font-size:3rem;margin-bottom:8px}
+.result-name{font-size:1.4rem;font-weight:700;margin-top:8px}
+.result-seats{font-size:1rem;color:#aaa;margin-top:4px}
+.result-msg{font-size:.9rem;margin-top:8px}
+.r-success{background:#14532d}
+.r-error{background:#7f1d1d}
+/* Counter */
+.counter{margin-top:20px;color:#666;font-size:.85rem;text-align:center}
+.counter strong{color:#aaa}
+/* Warning */
+.warning-box{background:#78350f;border-radius:12px;padding:18px;margin-top:16px;text-align:center;display:none}
+.warning-box.show{display:block}
+/* Logout */
+.logout{margin-top:20px}
+.hidden{display:none!important}
+@keyframes flash{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.flash{animation:flash .3s ease}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>⚽ เช็คอินเข้างาน</h1>
+  <p id="hd-event">—</p>
+</div>
+
+<div class="wrap">
+
+  <!-- Login -->
+  <div class="login-box" id="login-box">
+    <h2>🔐 กรอก PIN เพื่อเริ่มเช็คอิน</h2>
+    <div style="margin-bottom:10px">
+      <input type="text" id="pin-input" placeholder="PIN แอดมิน" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn btn-red" onclick="doLogin()" id="login-btn">เข้าสู่ระบบ</button>
+    <div class="err" id="login-err"></div>
+  </div>
+
+  <!-- Checkin -->
+  <div class="checkin-box hidden" id="checkin-box">
+    <div class="ev-name" id="ev-name-display">—</div>
+
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <div class="mode-tab active" id="tab-code" onclick="switchMode('code')">🔢 รหัส</div>
+      <div class="mode-tab" id="tab-name" onclick="switchMode('name')">🔍 ค้นหาชื่อ</div>
+    </div>
+
+    <!-- Code mode -->
+    <div id="mode-code">
+      <input type="text" class="code-input" id="code-input" placeholder="XXXXXX"
+        maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false"
+        autocapitalize="characters"
+        oninput="this.value=this.value.toUpperCase();onCodeInput(this.value)"
+        onkeydown="if(event.key==='Enter')doConfirmCheckin()">
+    </div>
+
+    <!-- Name search mode -->
+    <div id="mode-name" class="hidden">
+      <input type="text" class="name-search-input" id="name-input"
+        placeholder="พิมชื่อเพื่อค้นหา…"
+        autocomplete="off" spellcheck="false"
+        oninput="onNameInput(this.value)">
+      <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Preview card -->
+    <div class="preview-card" id="preview-card">
+      <div style="font-size:2rem">👤</div>
+      <div class="p-name" id="p-name"></div>
+      <div class="p-code" id="p-code"></div>
+      <div class="p-seats" id="p-seats"></div>
+      <div id="p-status-badge" class="p-status"></div>
+      <button class="btn btn-green confirm-btn" id="confirm-btn" onclick="doConfirmCheckin()">
+        ✓ ยืนยันเช็คอิน
+      </button>
+      <button class="btn btn-gray" style="margin-top:8px;padding:10px;font-size:.9rem" onclick="clearPreview()">ยกเลิก</button>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="result-box">
+      <div class="result-icon" id="result-icon"></div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-seats" id="result-seats"></div>
+      <div class="result-msg" id="result-msg"></div>
+    </div>
+
+    <div class="counter" id="counter" style="display:none">
+      เช็คอินแล้ว <strong id="cnt">0</strong> คน วันนี้
+    </div>
+
+    <!-- Warning (not paid) -->
+    <div class="warning-box" id="warning-box">
+      <div style="font-size:1.5rem">⚠️</div>
+      <div style="font-weight:700;margin-top:8px" id="w-name"></div>
+      <div style="color:#fbbf24;font-size:.9rem;margin-top:6px">ยังไม่ได้ยืนยันจ่ายเงิน!</div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-gray" style="flex:1" onclick="cancelWarning()">ยกเลิก</button>
+        <button class="btn btn-red" style="flex:1" id="force-checkin-btn">เช็คอินต่อ</button>
+      </div>
+    </div>
+
+    <button class="btn btn-gray logout" onclick="logout()">เปลี่ยน PIN / ออก</button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://udflsiujthiforoemgka.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hRqh0SvoG73r5P_QgIS08g_dPJfl9BL";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let evSlug = '';
+let adminPin = '';
+let checkinCount = 0;
+let lookupTimer = null;
+let pendingCheckinCode = '';
+let allRegs = [];
+let currentMode = 'code';
+
+window.onload = () => {
+  const p = new URLSearchParams(location.search);
+  evSlug = p.get('event') || '';
+  if (!evSlug) document.querySelector('.hd p').textContent = 'ไม่พบงาน — ใส่ ?event=SLUG ใน URL';
+};
+
+async function doLogin() {
+  const pin = document.getElementById('pin-input').value.trim();
+  if (!pin) return;
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ…';
+
+  const { data, error } = await sb.rpc('admin_login', { p_slug: evSlug, p_pin: pin });
+  btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
+
+  if (error || !data || !data.success) {
+    document.getElementById('login-err').textContent = data?.error || 'PIN ไม่ถูกต้อง';
+    return;
+  }
+
+  adminPin = pin;
+  document.getElementById('hd-event').textContent = data.event_name || evSlug;
+  document.getElementById('ev-name-display').textContent = data.event_name || evSlug;
+  document.getElementById('login-box').classList.add('hidden');
+  document.getElementById('checkin-box').classList.remove('hidden');
+
+  // โหลด list ทั้งหมดสำหรับค้นหาชื่อ
+  loadAllRegs();
+  setTimeout(() => document.getElementById('code-input').focus(), 100);
+}
+
+async function loadAllRegs() {
+  const { data } = await sb.rpc('admin_get_registrations', { p_slug: evSlug, p_pin: adminPin });
+  if (data?.success) allRegs = data.registrations || [];
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('tab-code').classList.toggle('active', mode === 'code');
+  document.getElementById('tab-name').classList.toggle('active', mode === 'name');
+  document.getElementById('mode-code').classList.toggle('hidden', mode !== 'code');
+  document.getElementById('mode-name').classList.toggle('hidden', mode !== 'name');
+  clearPreview();
+  hideResult();
+  if (mode === 'code') {
+    document.getElementById('code-input').value = '';
+    setTimeout(() => document.getElementById('code-input').focus(), 100);
+  } else {
+    document.getElementById('name-input').value = '';
+    document.getElementById('search-results').innerHTML = '';
+    setTimeout(() => document.getElementById('name-input').focus(), 100);
+  }
+}
+
+// ---- CODE MODE ----
+function onCodeInput(val) {
+  clearTimeout(lookupTimer);
+  clearPreview();
+  hideResult();
+  if (val.length === 6) {
+    lookupTimer = setTimeout(() => lookupByCode(val), 300);
+  }
+}
+
+async function lookupByCode(code) {
+  const { data, error } = await sb.rpc('get_registration_status', { p_slug: evSlug, p_reg_code: code });
+  if (error || !data?.success) {
+    showResult('error', '❌', data?.error || 'ไม่พบรหัสนี้', '', '');
+    return;
+  }
+  pendingCheckinCode = data.reg_code;
+  showPreview(data);
+}
+
+// ---- NAME SEARCH MODE ----
+function onNameInput(val) {
+  const q = val.trim().toLowerCase();
+  const container = document.getElementById('search-results');
+  clearPreview();
+  hideResult();
+
+  if (!q) { container.innerHTML = ''; return; }
+
+  const matches = allRegs.filter(r => r.full_name.toLowerCase().includes(q));
+
+  if (!matches.length) {
+    container.innerHTML = '<div style="color:#666;text-align:center;padding:16px;font-size:.9rem">ไม่พบชื่อนี้</div>';
+    return;
+  }
+
+  const statusMap = {
+    pending:    { label: 'รอตรวจ',      cls: 'si-pending' },
+    confirmed:  { label: 'ยืนยันแล้ว',  cls: 'si-confirmed' },
+    checked_in: { label: 'เช็คอินแล้ว', cls: 'si-checked_in' }
+  };
+
+  container.innerHTML = matches.map(r => {
+    const s = statusMap[r.status] || { label: r.status, cls: '' };
+    return `<div class="search-item" onclick="selectFromSearch('${r.reg_code}')">
+      <div>
+        <div class="si-name">${r.full_name}</div>
+        <div class="si-sub">${r.reg_code} · ${r.seats} ที่นั่ง · ${r.total_amount.toLocaleString()} บาท</div>
+      </div>
+      <span class="si-badge ${s.cls}">${s.label}</span>
+    </div>`;
+  }).join('');
+}
+
+function selectFromSearch(code) {
+  const r = allRegs.find(x => x.reg_code === code);
+  if (!r) return;
+  document.getElementById('search-results').innerHTML = '';
+  document.getElementById('name-input').value = '';
+  pendingCheckinCode = r.reg_code;
+  showPreview({ full_name: r.full_name, reg_code: r.reg_code, seats: r.seats, total_amount: r.total_amount, status: r.status });
+}
+
+// ---- PREVIEW ----
+function showPreview(d) {
+  const statusMap = {
+    pending:    { label: '⚠️ ยังไม่ยืนยันจ่าย', cls: 's-pending' },
+    confirmed:  { label: '✅ ยืนยันจ่ายแล้ว',   cls: 's-confirmed' },
+    checked_in: { label: '🚪 เช็คอินแล้ว',        cls: 's-checked_in' }
+  };
+  const s = statusMap[d.status] || { label: d.status, cls: '' };
+
+  document.getElementById('p-name').textContent = d.full_name;
+  document.getElementById('p-code').textContent = 'รหัส: ' + d.reg_code;
+  document.getElementById('p-seats').textContent = d.seats + ' ที่นั่ง · ' + d.total_amount.toLocaleString() + ' บาท';
+
+  const badge = document.getElementById('p-status-badge');
+  badge.textContent = s.label;
+  badge.className = 'p-status ' + s.cls;
+
+  const btn = document.getElementById('confirm-btn');
+  if (d.status === 'checked_in') {
+    btn.textContent = '🚫 เช็คอินแล้ว';
+    btn.disabled = true;
+    btn.className = 'btn btn-gray confirm-btn';
+  } else {
+    btn.textContent = '✓ ยืนยันเช็คอิน';
+    btn.disabled = false;
+    btn.className = 'btn btn-green confirm-btn';
+  }
+
+  document.getElementById('preview-card').classList.add('show');
+}
+
+function clearPreview() {
+  document.getElementById('preview-card').classList.remove('show');
+  pendingCheckinCode = '';
+}
+
+function hideResult() {
+  document.getElementById('result-box').className = 'result';
+  document.getElementById('warning-box').classList.remove('show');
+}
+
+// ---- CONFIRM CHECKIN ----
+async function doConfirmCheckin() {
+  const code = currentMode === 'code'
+    ? document.getElementById('code-input').value.trim().toUpperCase()
+    : pendingCheckinCode;
+
+  if (!code || code.length < 6) return;
+
+  const btn = document.getElementById('confirm-btn');
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await sb.rpc('admin_check_in', {
+      p_slug: evSlug, p_pin: adminPin, p_reg_code: code
+    });
+
+    clearPreview();
+
+    if (error) { showResult('error', '❌', 'เกิดข้อผิดพลาด', '', error.message); return; }
+
+    if (data.warning === 'not_paid') {
+      pendingCheckinCode = data.reg_code;
+      document.getElementById('w-name').textContent = data.full_name + ' (' + data.seats + ' ที่นั่ง)';
+      document.getElementById('warning-box').classList.add('show');
+      document.getElementById('force-checkin-btn').onclick = () => forceCheckin(data.reg_code, data.full_name, data.seats);
+      return;
+    }
+
+    if (!data.success) {
+      showResult('error', '❌', data.error || 'ไม่สำเร็จ', '', '');
+      return;
+    }
+
+    // อัพเดต local list
+    const r = allRegs.find(x => x.reg_code === code);
+    if (r) r.status = 'checked_in';
+
+    checkinCount++;
+    document.getElementById('cnt').textContent = checkinCount;
+    document.getElementById('counter').style.display = 'block';
+    showResult('success', '✅', data.full_name, data.seats + ' ที่นั่ง', 'เช็คอินสำเร็จ!');
+
+  } finally {
+    btn.disabled = false;
+    if (currentMode === 'code') {
+      document.getElementById('code-input').value = '';
+      setTimeout(() => document.getElementById('code-input').focus(), 100);
+    }
+  }
+}
+
+async function forceCheckin(code, name, seats) {
+  document.getElementById('warning-box').classList.remove('show');
+  await sb.rpc('admin_confirm_payment', { p_slug: evSlug, p_pin: adminPin, p_reg_code: code });
+  await sb.rpc('admin_check_in', { p_slug: evSlug, p_pin: adminPin, p_reg_code: code });
+
+  const r = allRegs.find(x => x.reg_code === code);
+  if (r) r.status = 'checked_in';
+
+  checkinCount++;
+  document.getElementById('cnt').textContent = checkinCount;
+  document.getElementById('counter').style.display = 'block';
+  showResult('success', '✅', name, seats + ' ที่นั่ง', 'เช็คอินสำเร็จ (ยังไม่ได้ยืนยันจ่าย)');
+  if (currentMode === 'code') {
+    document.getElementById('code-input').value = '';
+    setTimeout(() => document.getElementById('code-input').focus(), 100);
+  }
+}
+
+function cancelWarning() {
+  document.getElementById('warning-box').classList.remove('show');
+  clearPreview();
+  if (currentMode === 'code') {
+    document.getElementById('code-input').value = '';
+    document.getElementById('code-input').focus();
+  }
+}
+
+function showResult(type, icon, name, seats, msg) {
+  const box = document.getElementById('result-box');
+  box.className = 'result show r-' + type;
+  box.classList.add('flash');
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-name').textContent = name;
+  document.getElementById('result-seats').textContent = seats;
+  document.getElementById('result-msg').textContent = msg;
+  setTimeout(() => box.classList.remove('flash'), 300);
+}
+
+function logout() {
+  adminPin = ''; allRegs = []; checkinCount = 0; pendingCheckinCode = '';
+  document.getElementById('checkin-box').classList.add('hidden');
+  document.getElementById('login-box').classList.remove('hidden');
+  document.getElementById('pin-input').value = '';
+  document.getElementById('login-err').textContent = '';
+  clearPreview();
+  hideResult();
+  document.getElementById('counter').style.display = 'none';
+  switchMode('code');
+}
+</script>
+</body>
+</html>

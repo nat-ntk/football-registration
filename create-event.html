@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สร้างงานใหม่</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Kanit',sans-serif;background:#f4f4f4;color:#222;min-height:100vh}
+.hd{background:#cc0000;color:#fff;padding:18px 20px;text-align:center}
+.hd h1{font-size:1.4rem;font-weight:700}
+.hd p{font-size:.85rem;opacity:.85;margin-top:4px}
+.wrap{max-width:580px;margin:0 auto;padding:20px 16px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.section-title{font-size:.82rem;font-weight:600;color:#cc0000;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #f0f0f0}
+.fg{margin-bottom:14px}
+label{display:block;font-size:.88rem;font-weight:500;margin-bottom:5px;color:#444}
+label .hint{font-weight:400;color:#aaa;font-size:.8rem}
+input,textarea{width:100%;padding:10px 13px;border:1.5px solid #ddd;border-radius:8px;font-family:'Kanit',sans-serif;font-size:.95rem;color:#222;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:#cc0000}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:8px;font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:opacity .2s;text-align:center;margin-top:4px}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-red{background:#cc0000;color:#fff}
+.btn-gray{background:#eee;color:#444}
+.divider{height:1px;background:#f0f0f0;margin:16px 0}
+.notice{border-radius:8px;padding:12px 14px;font-size:.88rem}
+.notice-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.notice-green{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+.notice-yellow{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.result-box{background:#f0fdf4;border:2px solid #16a34a;border-radius:10px;padding:18px;margin-top:16px}
+.result-box h3{color:#166534;font-size:1rem;margin-bottom:10px}
+.link-box{background:#1e1e1e;color:#86efac;padding:12px 14px;border-radius:8px;font-family:monospace;font-size:.9rem;word-break:break-all;cursor:pointer;margin-bottom:8px}
+.link-box:hover{opacity:.85}
+.pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:500}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:11px 20px;border-radius:8px;font-size:.9rem;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>⚽ สร้างงานดูบอลใหม่</h1>
+  <p>กรอกข้อมูลงาน — แต่ละงานมีลิงก์และข้อมูลแยกต่างหาก</p>
+</div>
+
+<div class="wrap">
+
+  <!-- Form -->
+  <div class="card" id="create-form">
+
+    <div class="section-title">🔐 รหัสผ่านหลัก</div>
+    <div class="fg">
+      <label>Master Password <span class="hint">— ตั้งค่าใน supabase-schema.sql</span></label>
+      <input type="password" id="master-pw" placeholder="รหัสผ่านหลัก">
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">📋 ข้อมูลงาน</div>
+
+    <div class="fg">
+      <label>ชื่องาน *</label>
+      <input type="text" id="ev-name" placeholder="เช่น ดูบอลอาร์เซนอล vs Chelsea คืนนี้">
+    </div>
+
+    <div class="fg">
+      <label>คำอธิบาย <span class="hint">(ไม่บังคับ)</span></label>
+      <textarea id="ev-desc" rows="2" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+    </div>
+
+    <div class="grid2">
+      <div class="fg">
+        <label>วันที่จัดงาน</label>
+        <input type="text" id="ev-date" placeholder="เช่น 20 ก.ค. 68 เวลา 21:00">
+      </div>
+      <div class="fg">
+        <label>สถานที่</label>
+        <input type="text" id="ev-venue" placeholder="เช่น ร้าน The Stand บางนา">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">💺 ที่นั่งและราคา</div>
+
+    <div class="grid2">
+      <div class="fg">
+        <label>ราคาต่อที่นั่ง (บาท) *</label>
+        <input type="number" id="ev-price" placeholder="เช่น 250" min="0">
+      </div>
+      <div class="fg">
+        <label>จำนวนที่นั่งทั้งหมด *</label>
+        <input type="number" id="ev-cap" placeholder="เช่น 100" min="1">
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>ธนาคาร *</label>
+      <input type="text" id="ev-bank" placeholder="เช่น กสิกรไทย, SCB, กรุงเทพ, ออมสิน">
+    </div>
+    <div class="fg">
+      <label>เลขที่บัญชี *</label>
+      <input type="text" id="ev-account" placeholder="เช่น 123-4-56789-0">
+    </div>
+    <div class="fg">
+      <label>ชื่อบัญชี *</label>
+      <input type="text" id="ev-accname" placeholder="เช่น นาย สมชาย ใจดี">
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">🔑 ลิงก์และรหัสแอดมิน</div>
+
+    <div class="fg">
+      <label>Slug (ชื่อลิงก์งาน) * <span class="hint">— ภาษาอังกฤษ ตัวเล็ก ไม่มีช่องว่าง</span></label>
+      <input type="text" id="ev-slug" placeholder="เช่น arsenal-jul-2025" oninput="cleanSlug(this)" onblur="cleanSlug(this)">
+      <div id="slug-preview" style="font-size:.8rem;color:#888;margin-top:4px"></div>
+    </div>
+
+    <div class="fg">
+      <label>PIN แอดมิน * <span class="hint">— ใช้เข้าหน้าแอดมินของงานนี้</span></label>
+      <input type="text" id="ev-pin" placeholder="เช่น 1234 หรือ arsenal2025" autocomplete="new-password">
+    </div>
+
+    <div class="notice notice-yellow" style="margin-bottom:16px">
+      ⚠️ จด PIN แอดมินไว้ให้ดี — ระบบไม่มีฟังก์ชันกู้ PIN
+    </div>
+
+    <button class="btn btn-red" id="create-btn" onclick="doCreateEvent()">สร้างงาน →</button>
+    <div id="create-err" style="color:#cc0000;text-align:center;margin-top:10px;font-size:.9rem"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="create-result" class="hidden">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="font-size:2.5rem">🎉</div>
+        <h2 style="color:#16a34a;margin-top:8px">สร้างงานสำเร็จ!</h2>
+      </div>
+
+      <div class="section-title">🔗 ลิงก์สำหรับผู้ลงทะเบียน</div>
+      <div class="link-box" id="result-reg-link" onclick="copyLink('result-reg-link')">—</div>
+      <p style="font-size:.8rem;color:#666;margin-bottom:16px">📋 คลิกเพื่อ copy — ส่งลิงก์นี้ให้ผู้ที่จะลงทะเบียน</p>
+
+      <div class="section-title">🔐 ข้อมูลแอดมิน (เก็บไว้เอง)</div>
+      <div style="background:#f8f8f8;border-radius:8px;padding:14px;display:grid;gap:8px">
+        <div style="display:flex;justify-content:space-between">
+          <span style="color:#666">ลิงก์แอดมิน</span>
+          <span style="font-size:.85rem;color:#cc0000;cursor:pointer" id="result-admin-link" onclick="copyLink('result-admin-link')">copy</span>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="color:#666">PIN แอดมิน</span>
+          <strong id="result-pin" style="letter-spacing:.1em;color:#cc0000">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="color:#666">ราคา/ที่นั่ง</span>
+          <strong id="result-price">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="color:#666">ที่นั่งทั้งหมด</span>
+          <strong id="result-cap">—</strong>
+        </div>
+      </div>
+
+      <div class="notice notice-yellow" style="margin-top:14px">
+        ⚠️ สกรีนช็อตหน้านี้เก็บไว้! PIN แอดมินจะไม่แสดงอีก
+      </div>
+
+      <button class="btn btn-gray" style="margin-top:14px" onclick="resetForm()">+ สร้างงานอื่น</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ==================== CONFIG — แก้ค่านี้ก่อน ====================
+const SUPABASE_URL = "https://udflsiujthiforoemgka.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hRqh0SvoG73r5P_QgIS08g_dPJfl9BL";
+// ================================================================
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function cleanSlug(el) {
+  el.value = el.value.toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const slug = el.value;
+  const base = location.origin + location.pathname.replace('create-event.html','') + 'index.html';
+  document.getElementById('slug-preview').textContent = slug ? 'ลิงก์: ' + base + '?event=' + slug : '';
+}
+
+async function doCreateEvent() {
+  const get = id => document.getElementById(id).value.trim();
+  const masterPw = get('master-pw');
+  const name     = get('ev-name');
+  const desc     = get('ev-desc');
+  const date     = get('ev-date');
+  const venue    = get('ev-venue');
+  const price    = parseInt(get('ev-price')) || 0;
+  const cap      = parseInt(get('ev-cap'))   || 0;
+  const bank     = get('ev-bank');
+  const account  = get('ev-account');
+  const accname  = get('ev-accname');
+  const pp       = bank && account && accname ? `${bank}|${account}|${accname}` : '';
+  const slug     = get('ev-slug');
+  const pin      = get('ev-pin');
+
+  const errEl = document.getElementById('create-err');
+  errEl.textContent = '';
+
+  if (!masterPw) { errEl.textContent = 'กรุณากรอก Master Password'; return; }
+  if (!name)     { errEl.textContent = 'กรุณากรอกชื่องาน'; return; }
+  if (!price || price < 0) { errEl.textContent = 'กรุณากรอกราคาต่อที่นั่ง'; return; }
+  if (!cap || cap < 1)     { errEl.textContent = 'กรุณากรอกจำนวนที่นั่ง'; return; }
+  if (!bank || !account || !accname) { errEl.textContent = 'กรุณากรอกข้อมูลบัญชีให้ครบ'; return; }
+  if (!slug)     { errEl.textContent = 'กรุณากรอก Slug'; return; }
+  if (!pin)      { errEl.textContent = 'กรุณากรอก PIN แอดมิน'; return; }
+
+  const btn = document.getElementById('create-btn');
+  btn.disabled = true; btn.textContent = 'กำลังสร้าง…';
+
+  try {
+    const { data, error } = await sb.rpc('create_event', {
+      p_master_password: masterPw,
+      p_slug:            slug,
+      p_name:            name,
+      p_description:     desc,
+      p_event_date:      date,
+      p_venue:           venue,
+      p_price_per_seat:  price,
+      p_capacity:        cap,
+      p_promptpay_number: pp,
+      p_admin_pin:       pin
+    });
+
+    if (error || !data.success) {
+      errEl.textContent = data?.error || error?.message || 'เกิดข้อผิดพลาด';
+      return;
+    }
+
+    // Show result
+    const base = location.origin + location.pathname.replace('create-event.html','') + 'index.html';
+    const regLink   = base + '?event=' + slug;
+    const adminLink = base + '?event=' + slug + '#admin';
+
+    document.getElementById('result-reg-link').textContent  = regLink;
+    document.getElementById('result-admin-link').setAttribute('data-link', adminLink);
+    document.getElementById('result-admin-link').textContent = 'copy ลิงก์แอดมิน';
+    document.getElementById('result-pin').textContent   = pin;
+    document.getElementById('result-price').textContent = price.toLocaleString() + ' บาท';
+    document.getElementById('result-cap').textContent   = cap + ' ที่นั่ง';
+
+    document.getElementById('create-form').classList.add('hidden');
+    document.getElementById('create-result').classList.remove('hidden');
+
+  } finally {
+    btn.disabled = false; btn.textContent = 'สร้างงาน →';
+  }
+}
+
+function copyLink(elId) {
+  const el = document.getElementById(elId);
+  const text = el.dataset.link || el.textContent;
+  navigator.clipboard.writeText(text).then(() => toast('✓ copy แล้ว!'));
+}
+
+function resetForm() {
+  document.getElementById('create-result').classList.add('hidden');
+  document.getElementById('create-form').classList.remove('hidden');
+  ['master-pw','ev-name','ev-desc','ev-date','ev-venue','ev-price','ev-cap','ev-pp','ev-slug','ev-pin'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('slug-preview').textContent = '';
+  document.getElementById('create-err').textContent = '';
+}
+
+let toastTimer;
+function toast(msg, ms = 2000) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+</script>
+</body>
+</html>
